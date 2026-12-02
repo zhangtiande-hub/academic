@@ -40,7 +40,7 @@ Refresh the development page after editing metadata; rebuild and redeploy for pr
 - `{ }` represents one item, while `[ ]` represents a list of items.
 - JSON does not support comments, so use this guide rather than adding comment
   lines inside a configuration file.
-- Image paths begin with `assets/` and refer to files inside `src/assets/`.
+- Image paths begin with `assets/personal/` and refer to files inside `src/assets/personal/`.
 
 In `theme.jsonc`, use the comments to find the color you want to change, then
 edit its value inside quotation marks. Keep the existing setting names.
@@ -68,7 +68,7 @@ in `hero.json`. Remove that link to disable fetching; no source-code edit is nee
 ## Resume PDF preview
 
 Set `"preview": "pdf"` on a primary link in `hero.json` to open a custom PDF
-window. For example: `{ "label": "Resume", "asset": "assets/Anleeno-Xu-Resume-mini.pdf", "preview": "pdf" }`.
+window. For example: `{ "label": "Resume", "asset": "assets/personal/Anleeno-Xu-Resume-mini.pdf", "preview": "pdf" }`.
 The viewer supports page navigation, zoom, text selection, and download.
 Remove `preview` to use the regular link behavior.
 
@@ -169,3 +169,19 @@ just as it does for Education and Selected Awards.
 
 Click a recommended paper to open it in the built-in PDF reader. Rebuild and
 redeploy after changing configuration on a published site.
+
+
+## Journal
+
+Add one object per entry in `config/journal.json`. Each entry has an ISO date, a
+title, and a list of paragraphs. The site sorts entries newest first.
+
+```json
+[
+  {
+    "date": "2026-12-03",
+    "title": "An entry title",
+    "paragraphs": ["Write your first paragraph here.", "Add another paragraph if needed."]
+  }
+]
+```

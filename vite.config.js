@@ -27,5 +27,6 @@ export default defineConfig({
   server:{
     host: '0.0.0.0',
   },
-  base: '/'
+  publicDir: false,
+  base: '/academic/'
 })

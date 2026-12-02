@@ -1,22 +1,52 @@
 {
   "paragraphs": [
     [
-      { "text": "Hi, I'm " },
-      { "text": "Shubo Xu", "strong": true },
-      { "text": " (aka " },
-      { "text": "Anleeno Xu", "strong": true },
-      { "text": "), an AI algorithm engineer and researcher working on " },
-      { "text": "computer vision, multimodal large language models, generative AI, and AI agents", "strong": true },
-      { "text": ". I’m interested in how intelligent systems perceive, reason, and act—and in translating research ideas into practical applications." }
+      {
+        "text": "I am Teddy Zhang, a Ph.D. student in Computer Science and Technology at Harbin Institute of Technology, advised by "
+      },
+      {
+        "text": "Prof. Gongning Luo",
+        "href": "https://luogongning.github.io/"
+      },
+      {
+        "text": ". As part of my doctoral training, I am also jointly supervised by "
+      },
+      {
+        "text": "Prof. Yitian Zhao",
+        "href": "https://imed.nimte.ac.cn/view-13115.html"
+      },
+      {
+        "text": " at the Intelligent Medical Imaging (iMED) Lab, Ningbo Institute of Materials Technology and Engineering, Chinese Academy of Sciences."
+      }
     ],
     [
-      { "text": "I’m currently a " },
-      { "text": "Senior Algorithm Engineer at ByteDance" },
-      { "text": ", having previously worked at Baidu and Hello. Beyond work, I enjoy photography, travel, music, reading, anime, science fiction, philosophy, and meditation." }
+      {
+        "text": "Previously, I studied Biomedical Engineering at Northeastern University under "
+      },
+      {
+        "text": "Prof. Shouliang Qi",
+        "href": "https://faculty.neu.edu.cn/qisl/zh_CN/index.htm"
+      },
+      {
+        "text": "."
+      }
+    ],
+    [
+      {
+        "text": "My research interests include "
+      },
+      {
+        "text": "medical image processing, image generation, and image representation learning",
+        "strong": true
+      },
+      {
+        "text": ", with applications in chronic obstructive pulmonary disease (COPD), stroke, and the study of eye–brain relationships."
+      }
+    ],
+    [
+      {
+        "text": "Outside of research, I'm an FC Bayern Munich fan."
+      }
     ]
-  ],
-  "quote": {
-    "text": "Let life be beautiful like summer flowers and death like autumn leaves.",
-    "author": "Rabindranath Tagore"
-  }
+  ]
 }

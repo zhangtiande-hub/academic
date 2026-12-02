@@ -1,0 +1,30 @@
+.journal-entries,
+.journal-empty {
+    border-top: 1px dashed #acacac;
+}
+
+.journal-empty {
+    color: #5e6471;
+    margin: 0;
+    padding-top: 0.8rem;
+}
+
+.journal-entry {
+    padding: 1rem 0;
+    border-bottom: 1px dashed #d4d6df;
+}
+
+.journal-entry time {
+    color: var(--theme-text-color);
+    font-size: 0.8rem;
+}
+
+.journal-entry h3 {
+    margin: 0.2rem 0 0.4rem;
+    font-size: 1rem;
+}
+
+.journal-entry p {
+    margin: 0.45rem 0 0;
+    line-height: 1.65;
+}

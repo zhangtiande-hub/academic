@@ -2,14 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "vite";
 import React from "react";
+import { examplePaper, examplePreviews } from "./publication-fixtures.js";
 import { renderToStaticMarkup } from "react-dom/server";
 
 test("all custom layouts and a new paper without preview data render", async () => {
-  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
+  const server = await createServer({ configLoader: "native", server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
   try {
     const { default: Preview } = await server.ssrLoadModule("/src/components/PublicationPreview.jsx");
-    const { publications, publicationPreviews } = await server.ssrLoadModule("/src/siteConfig.js");
-    const fallback = { ...publications[0], id: "new-paper", title: "A new paper", abstract: "A new abstract." };
+    const { publicationPreviews } = await server.ssrLoadModule("/src/siteConfig.js");
+    const publications = Object.entries(examplePreviews).map(([name, preview]) => {
+      const paper = { ...examplePaper, id: `example-${name}` };
+      publicationPreviews[paper.id] = { ...preview, figure: "/method.png" };
+      return paper;
+    });
+    const fallback = { ...examplePaper, id: "new-paper", title: "A new paper", abstract: "A new abstract." };
     for (const paper of [...publications, fallback]) {
       const html = renderToStaticMarkup(React.createElement(Preview, {
         paper, papers: [...publications, fallback], onChange() {}, onClose() {}, onCopy() {},

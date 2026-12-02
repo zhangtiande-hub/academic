@@ -18,17 +18,20 @@ function InfoCallout({ icon, label, children, footer, variant = "default" }) {
 
 export default function About() {
   return (
-    <section className="about" id="about">
+    <section className="about" id="about" aria-label="About">
       <div className="intro-text">
         {about.paragraphs.map((paragraph, paragraphIndex) => <React.Fragment key={paragraphIndex}>
-          {paragraph.map((segment, segmentIndex) => segment.strong
-            ? <strong key={segmentIndex}>{segment.text}</strong>
-            : <React.Fragment key={segmentIndex}>{segment.text}</React.Fragment>)}
+          {paragraph.map((segment, segmentIndex) => {
+            const text = segment.strong ? <strong>{segment.text}</strong> : segment.text;
+            return segment.href
+              ? <a key={segmentIndex} href={segment.href} target="_blank" rel="noreferrer">{text}</a>
+              : <React.Fragment key={segmentIndex}>{text}</React.Fragment>;
+          })}
           {paragraphIndex < about.paragraphs.length - 1 && <><br /><br /></>}
         </React.Fragment>)}
-        <InfoCallout icon={Quote} footer={about.quote.author} variant="quote">
+        {about.quote && <InfoCallout icon={Quote} footer={about.quote.author} variant="quote">
           {about.quote.text}
-        </InfoCallout>
+        </InfoCallout>}
       </div>
     </section>
   );

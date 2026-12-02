@@ -8,7 +8,7 @@ import { getPublicationTemplate, publicationTemplates } from "../src/utils/publi
 export const root = fileURLToPath(new URL("../", import.meta.url));
 export const configTypes = {
   "site.json": "site",
-  "hero.json": "hero", "about.json": "about", "news.json": "news",
+  "hero.json": "hero", "about.json": "about", "news.json": "news", "journal.json": "journal",
   "publications.json": "publications", "experience.json": "experience",
   "projects.json": "projects", "education.json": "education", "awards.json": "awards",
   "publication-previews.json": "previews", "theme.jsonc": "theme",
@@ -34,6 +34,13 @@ export function validateConfigs(configs, assetExists = file => fs.existsSync(pat
   }
   // Do not traverse malformed data: schema diagnostics above are more useful.
   if (errors.length) return errors;
+
+  for (const [index, entry] of configs["journal.json"].entries()) {
+    const date = new Date(entry.date);
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== entry.date) {
+      errors.push(`config/journal.json/${index}/date: expected a valid calendar date`);
+    }
+  }
 
   function checkAssets(value, location) {
     if (!value || typeof value !== "object") return;

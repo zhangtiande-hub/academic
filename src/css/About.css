@@ -89,10 +89,10 @@
 }
 
 
-.intro-text a{
-    color: #000000;
-    font-style: italic;
+.intro-text a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
 }
 .intro-text a:hover {
-    color: var(--theme-color-pale);
+    color: var(--theme-color-hover);
 }

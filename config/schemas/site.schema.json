@@ -32,7 +32,7 @@
       }
     },
     "text": { "type": "string", "minLength": 1 },
-    "asset": { "type": "string", "pattern": "^assets/[^\\\\]+$" },
+    "asset": { "type": "string", "pattern": "^assets/personal/[^\\\\]+$" },
     "link": { "type": "string", "pattern": "^(https?://|mailto:|/|#)" },
     "segment": {
       "type": "object", "additionalProperties": false, "required": ["text"],
@@ -54,6 +54,7 @@
           "properties": { "label": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/link" }, "asset": { "$ref": "#/$defs/asset" }, "preview": { "enum": ["pdf"], "description": "Open this link in the custom PDF preview dialog." } },
           "oneOf": [{ "required": ["url"] }, { "required": ["asset"] }]
         } },
+        "wechatId": { "$ref": "#/$defs/text" },
         "socialLinks": { "type": "array", "items": {
           "type": "object", "additionalProperties": false, "required": ["label", "icon", "url"],
           "properties": { "label": { "$ref": "#/$defs/text" }, "icon": { "$ref": "#/$defs/text" }, "url": { "$ref": "#/$defs/link" } }
@@ -61,10 +62,23 @@
       }
     },
     "about": {
-      "type": "object", "additionalProperties": false, "required": ["paragraphs", "quote"],
+      "type": "object", "additionalProperties": false, "required": ["paragraphs"],
       "properties": {
         "paragraphs": { "type": "array", "items": { "$ref": "#/$defs/segments" } },
         "quote": { "type": "object", "additionalProperties": false, "required": ["text", "author"], "properties": { "text": { "$ref": "#/$defs/text" }, "author": { "$ref": "#/$defs/text" } } }
+      }
+    },
+    "journal": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "title", "paragraphs"],
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+          "title": { "$ref": "#/$defs/text" },
+          "paragraphs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+        }
       }
     },
     "news": { "type": "array", "items": {

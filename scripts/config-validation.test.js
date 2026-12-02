@@ -3,6 +3,18 @@ import assert from "node:assert/strict";
 import { loadConfigs, validateConfigs } from "./config-validation.js";
 import { parseConfig } from "../src/utils/parseConfig.js";
 
+import { examplePaper, examplePreviews } from "./publication-fixtures.js";
+
+function configsWithExamplePapers() {
+  const config = loadConfigs();
+  config["publications.json"] = [{ ...examplePaper }, { ...examplePaper, id: "example-budget" }];
+  config["publication-previews.json"] = structuredClone({
+    "example-comparison": examplePreviews.comparison,
+    "example-budget": examplePreviews.budget,
+  });
+  return config;
+}
+
 test("current configuration and asset references are valid", () => {
   assert.deepEqual(validateConfigs(loadConfigs()), []);
 });
@@ -18,47 +30,47 @@ test("missing required fields report their file and location", () => {
   assert.match(validateConfigs(config).join("\n"), /hero.json.*primaryLinks/);
 });
 test("duplicate publication IDs and unknown preview IDs are rejected", () => {
-  const config = loadConfigs();
+  const config = configsWithExamplePapers();
   config["publications.json"][1].id = config["publications.json"][0].id;
   const errors = validateConfigs(config).join("\n");
   assert.match(errors, /duplicate ID/);
-  assert.match(errors, /leaf: no publication/);
+  assert.match(errors, /example-budget: no publication/);
 });
 test("publications without custom previews are valid", () => {
-  const config = loadConfigs();
+  const config = configsWithExamplePapers();
   config["publication-previews.json"] = {};
   assert.deepEqual(validateConfigs(config), []);
 });
 test("missing assets and invalid chart values are rejected", () => {
-  const config = loadConfigs();
-  config["publication-previews.json"]["dpc-vqa"].rows[0].value = "2";
+  const config = configsWithExamplePapers();
+  config["publication-previews.json"]["example-comparison"].rows[0].value = "2";
   const errors = validateConfigs(config, () => false).join("\n");
   assert.match(errors, /asset not found/);
   assert.match(errors, /rows\/0\/value/);
 });
 test("layout-specific fields and unknown keys are checked", () => {
-  const config = loadConfigs();
-  delete config["publication-previews.json"].leaf.ablationRows;
+  const config = configsWithExamplePapers();
+  delete config["publication-previews.json"]["example-budget"].ablationRows;
   assert.match(validateConfigs(config).join("\n"), /ablationRows: required/);
   config["education.json"].enable = true;
   assert.match(validateConfigs(config).join("\n"), /additionalProperty.*enable/);
 });
 
 test("fixed templates support minimal basic, narrative and legacy layout configs", () => {
-  const config = loadConfigs();
-  const original = config["publication-previews.json"]["dpc-vqa"];
-  config["publication-previews.json"]["dpc-vqa"] = { template: "basic", abstractExpanded: true };
+  const config = configsWithExamplePapers();
+  const original = config["publication-previews.json"]["example-comparison"];
+  config["publication-previews.json"]["example-comparison"] = { template: "basic", abstractExpanded: true };
   assert.deepEqual(validateConfigs(config), []);
-  config["publication-previews.json"]["dpc-vqa"] = {
+  config["publication-previews.json"]["example-comparison"] = {
     template: "narrative", takeaway: original.takeaway, intro: original.intro,
     headline: original.headline, method: original.method, figure: original.figure,
     figureCaption: original.figureCaption, steps: original.steps,
     blendFigureBackground: false, labels: { idea: "Research question" },
   };
   assert.deepEqual(validateConfigs(config), []);
-  delete config["publication-previews.json"]["dpc-vqa"].figure;
+  delete config["publication-previews.json"]["example-comparison"].figure;
   assert.match(validateConfigs(config).join("\n"), /figure: required for narrative/);
-  config["publication-previews.json"]["dpc-vqa"] = { ...original, layout: original.template };
-  delete config["publication-previews.json"]["dpc-vqa"].template;
+  config["publication-previews.json"]["example-comparison"] = { ...original, layout: original.template };
+  delete config["publication-previews.json"]["example-comparison"].template;
   assert.deepEqual(validateConfigs(config), []);
 });

@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useState } from "react";
 import "../css/Hero.css";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaWeixin } from "react-icons/fa";
 import { FaGoogleScholar } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { RiInstagramFill } from "react-icons/ri";
@@ -28,9 +28,9 @@ export default function Hero() {
   const [preview, setPreview] = useState(null);
   return (
     <div className="hero-grid"><div className="hero-left">
-      <img src={hero.profileImage} alt={hero.name} className="profile-pic" draggable={false} fetchPriority="high" />
+      <img src={hero.profileImage} alt="" className="profile-pic" draggable={false} fetchPriority="high" />
       <div className="hero-meta">
-        <div className="meta-name">{hero.name}</div><div>{hero.title}</div>
+        <h1 className="meta-name">{hero.name}</h1><div>{hero.title}</div>
         <div className="meta-description">
           {hero.descriptions.map((item) => {
             const Icon = descriptionIcons[item.icon];
@@ -48,6 +48,10 @@ export default function Hero() {
           const Icon = socialIcons[item.icon];
           return <a key={item.label} aria-label={item.label} title={item.label} href={item.url} target="_blank" rel="noreferrer" className="icon-link">{Icon && <Icon />}</a>;
         })}</div>
+        {hero.wechatId && <div className="wechat-contact" aria-label={`WeChat ID: ${hero.wechatId}`}>
+          <FaWeixin aria-hidden="true" />
+          <span className="wechat-id">{hero.wechatId}</span>
+        </div>}
         <div className="small-text">Last updated: {import.meta.env.VITE_BUILD_DATE}</div>
       </div>
     </div>{preview && <Suspense fallback={null}><ResumePreview url={preview.url} name={hero.name} onClose={() => setPreview(null)} /></Suspense>}</div>
