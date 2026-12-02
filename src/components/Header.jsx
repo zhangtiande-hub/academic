@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Award, GraduationCap, BookOpen, BriefcaseBusiness, FolderKanban, Newspaper, UserRound } from "lucide-react";
+import { Award, GraduationCap, BookOpen, BriefcaseBusiness, FolderKanban, Newspaper, NotebookPen, UserRound } from "lucide-react";
 import "../css/Header.css";
-import { hero, education, awards, isSectionVisible } from "../siteConfig";
+import { hero, education, awards, isSectionVisible, newsItems, publications, scholarProfileUrl, experiences, projects } from "../siteConfig";
 import recommendations from "../../config/paper-recommendations.json";
 import { isDailyPapersVisible } from "../utils/sectionVisibility";
 
@@ -14,13 +14,14 @@ function DailyPaperIcon(props) {
 
 const NAV = [
   { id: "about", label: "About", icon: UserRound },
-  { id: "news", label: "News", icon: Newspaper },
-  { id: "publications", label: "Publications", icon: BookOpen },
-  { id: "experience", label: "Experience", icon: BriefcaseBusiness },
+  ...(newsItems.length ? [{ id: "news", label: "News", icon: Newspaper }] : []),
+  ...(publications.length || scholarProfileUrl ? [{ id: "publications", label: "Publications", icon: BookOpen }] : []),
+  ...(experiences.length ? [{ id: "experience", label: "Experience", icon: BriefcaseBusiness }] : []),
   ...(isSectionVisible(education) ? [{ id: "education", label: "Education", icon: GraduationCap }] : []),
   ...(isSectionVisible(awards) ? [{ id: "awards", label: "Awards", icon: Award }] : []),
-  { id: "projects", label: "Projects", icon: FolderKanban },
+  ...(projects.length ? [{ id: "projects", label: "Projects", icon: FolderKanban }] : []),
   ...(isDailyPapersVisible(recommendations) ? [{ id: "daily-papers", label: "Trends", icon: DailyPaperIcon }] : []),
+  { id: "journal", label: "Journal", icon: NotebookPen },
 ];
 
 export default function Header() {
@@ -40,7 +41,8 @@ export default function Header() {
   return (
     <header style={{ "--nav-count": NAV.length }} className={`header-wrapper ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "menu-open" : ""}`}><div className="header-container">
       <button className="header-name brand-button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-        <img className="brand-logo" src={hero.brandLogo} alt={`${hero.name} logo`} />
+        <img className="brand-logo personal-brand-mark" src={hero.brandLogo} alt="" />
+        <span className="name-main">{hero.name}</span>
       </button>
       <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}><span className="bar bar1" /><span className="bar bar2" /><span className="bar bar3" /></button>
       <nav className={`header-nav ${menuOpen ? "show" : ""}`}>{NAV.map((item) => {

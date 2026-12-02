@@ -13,7 +13,7 @@ import { parseConfig } from "./utils/parseConfig";
 
 const theme = parseConfig(themeSource, "config/theme.jsonc", true);
 
-const assets = import.meta.glob("./assets/**/*", {
+const assets = import.meta.glob("./assets/personal/**/*", {
   eager: true,
   query: "?url",
   import: "default",

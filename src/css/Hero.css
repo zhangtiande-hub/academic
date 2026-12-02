@@ -95,3 +95,37 @@
     font-weight: normal;
     font-style: italic;
 }
+
+.meta-name {
+    margin: 0 0 0.3rem;
+    text-align: center;
+}
+
+.meta-description:empty,
+.meta-link:empty {
+    display: none;
+}
+
+.hero-grid {
+    width: 100%;
+}
+
+.hero-grid .profile-pic {
+    max-width: 220px;
+    border-radius: 18px;
+    margin-bottom: 1.25rem;
+}
+
+.wechat-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.25rem 0 0.55rem;
+    color: var(--theme-text-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.wechat-id {
+    user-select: all;
+}

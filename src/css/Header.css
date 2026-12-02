@@ -257,6 +257,7 @@
         transform: translateY(-8px);
         opacity: 0;
         pointer-events: none;
+        visibility: hidden;
         transition: transform 280ms cubic-bezier(.2,.8,.3,1), opacity 200ms ease;
         z-index: 1100;
     }
@@ -266,6 +267,7 @@
         transform: translateY(0);
         opacity: 1;
         pointer-events: auto;
+        visibility: visible;
         transition-duration: 320ms, 260ms;
     }
 
@@ -338,4 +340,17 @@
     height: 42px;
     object-fit: contain;
     flex: 0 0 auto;
+}
+
+.header-name.brand-button {
+    gap: 0.55rem;
+}
+
+.header-name .personal-brand-mark {
+    width: 32px;
+    height: 32px;
+}
+
+@media (max-width: 380px) {
+    .header-container { padding-inline: 1rem; }
 }

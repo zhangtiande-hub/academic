@@ -1,41 +1,14 @@
-# Anleeno Academic
+# Teddy Zhang
 
-A customizable academic portfolio built with React and Vite, bringing your profile, research, experience, and projects together with interactive paper previews, an annotated PDF reader, and live paper recommendations.
-
-Live demo: [www.anleeno.com](https://www.anleeno.com)
-
-<p align="center">
-  <img src="public/demo.png" alt="Anleeno Academic homepage" width="100%" />
-</p>
-
-<p align="center">
-  <img src="public/demo2.png" alt="Paper preview" width="32%" />
-  <img src="public/demo3.png" alt="PDF reader" width="32%" />
-  <img src="public/demo4.png" alt="Paper recommendation" width="32%" />
-</p>
-
-## Features
-
-- Built with **React 19** and **Vite 7**, with reusable components and configuration-driven content.
-- Fully responsive across desktop, tablet, and mobile, with adaptive navigation, publication layouts, experience timelines, and project cards.
-- Rich publication support, including paper links, research tags, one-click citation copying, and optional Google Scholar citation counts.
-- ✨ **Interactive paper previews** with configurable templates, research summaries, expandable figures, result visualizations, and original abstracts.
-- ✨ **Built-in PDF reader and annotations** with page navigation, zoom, text highlighting, freehand drawing, shapes, and text notes. Annotations can be saved locally in the browser.
-- ✨ **Live Related Papers** based on each publication's keywords, with links that open in the built-in PDF reader.
-- ✨ **Daily Papers** with configurable topic keywords and a More button to show up to eight papers. This section is optional.
-- Flexible project showcases for images and video, preserving original aspect ratios while maintaining a consistent card layout and hover-to-play interaction.
-- A refined interface with glass-effect navigation, smooth section scrolling, contextual color reflections, and a floating back-to-top control.
-- Centralized theme settings for coordinated text, accents, buttons, labels, borders, and surfaces without editing individual components.
-- JSON/JSONC configuration with schema validation and editor hints.
-- ESLint checks, automated tests, and GitHub Pages deployment through GitHub Actions.
+Teddy Zhang’s academic homepage features a research biography, education history, and a Google Scholar profile. It uses the [Anleeno Academic](https://github.com/Anleeno/anleeno-academic) template.
 
 ## Quick Start
 
 Node.js 22 or later is recommended.
 
 ```bash
-git clone https://github.com/Anleeno/anleeno-academic.git
-cd anleeno-academic
+git clone https://github.com/zhangtiande-hub/academic.git
+cd academic
 npm install
 npm run dev
 ```
@@ -69,7 +42,7 @@ Most site content can be updated through beginner-friendly JSON files. See
 | Selected Awards (optional)                         | `config/awards.json`                |
 | Projects                                           | `config/projects.json`              |
 | Theme colors                                       | `config/theme.jsonc`                |
-| Images, résumé, logos, and video                 | `src/assets/`                       |
+| Images, résumé, logos, and video                 | `src/assets/personal/`                       |
 
 Education and Selected Awards are configurable and hidden by default. Replace the
 sample entries in their JSON files, then set `"enabled": true` to show either
@@ -96,7 +69,7 @@ and figure background blending without editing components. See the
 - `src/css/`: component styles and shared typography.
 - `src/hooks/`: shared interaction logic, including modal behavior and scroll locking.
 - `src/utils/`: shared utilities.
-- `src/assets/`: images, PDFs, logos, and video.
+- `src/assets/personal/`: images, PDFs, logos, and video.
 - `scripts/`: configuration checks and regression tests.
 
 Content and theme settings are separated from presentation components. Update
@@ -113,21 +86,15 @@ Lint, tests, and configuration/build checks must pass before deployment.
 2. Select **GitHub Actions** as the source.
 3. Push to `main`.
 
-For a custom domain, replace or remove `public/CNAME` and configure the same domain in the repository Pages settings.
-
-For a project URL such as `username.github.io/repository/`, remove `public/CNAME`
-and set `base` in `vite.config.js` to `/repository/` before deploying.
-Keep `base: '/'` for a custom domain or a `username.github.io` root site.
+This site uses the GitHub Pages project path `/academic/`. For a custom domain, configure the domain in Pages settings and set `base: '/'` in `vite.config.js`.
 
 ## License
 
-The website code is available under the [MIT License](LICENSE).
-Personal content and media are excluded and may not be reused without permission;
-see [content and media terms](CONTENT-LICENSE.md).
+The website code is available under the [MIT License](LICENSE). See [the upstream content and media notice](CONTENT-LICENSE.md).
 
 Third-party code and materials retain their respective licenses and copyright
 notices; this project's license does not override those terms.
 
 ## Acknowledgements
 
-This project is derived from [LucyLing24/longling](https://github.com/LucyLing24/longling).
+Anleeno Academic is derived from [LucyLing24/longling](https://github.com/LucyLing24/longling).

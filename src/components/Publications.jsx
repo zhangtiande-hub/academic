@@ -1,23 +1,32 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import { AiOutlineCheck, AiOutlineCopy, AiOutlineFileText } from "react-icons/ai";
 import "../css/Publications.css";
-import { publications } from "../siteConfig";
+import { publications, scholarProfileUrl } from "../siteConfig";
 import { fetchScholarCitations, resolveCitationCount } from "../utils/scholarCitations";
 
 const loadPublicationPreview = () => import("./PublicationPreview");
 const PublicationPreview = lazy(loadPublicationPreview);
 
-function copyText(text) {
-  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch {
+    // Local previews may restrict the Clipboard API.
+  }
   const input = document.createElement("textarea");
   input.value = text;
   input.style.position = "fixed";
   input.style.opacity = "0";
   document.body.appendChild(input);
   input.select();
-  document.execCommand("copy");
-  input.remove();
-  return Promise.resolve();
+  try {
+    if (!document.execCommand("copy")) throw new Error("Could not copy citation");
+  } finally {
+    input.remove();
+  }
 }
 
 export default function Publications() {
@@ -27,6 +36,7 @@ export default function Publications() {
   const [abstractPaper, setAbstractPaper] = useState(null);
 
   useEffect(() => {
+    if (!publications.length) return;
     let active = true;
     fetchScholarCitations().then((citations) => {
       if (active) setCitationMap(citations);
@@ -45,7 +55,7 @@ export default function Publications() {
   };
 
   return (
-    <section id="publications">
+    <section id="publications" aria-labelledby="publications-heading">
       <div className="publication-fireworks" aria-hidden="true">
         {bursts.map((burst) => (
           <span className="publication-firework" style={{ left: burst.x, top: burst.y }} key={burst.id}>
@@ -53,7 +63,12 @@ export default function Publications() {
           </span>
         ))}
       </div>
-      <div className="card-title">Publications</div>
+      <div className="publications-heading">
+        <h2 className="card-title" id="publications-heading">Publications</h2>
+        {scholarProfileUrl && <a className="scholar-profile-link" href={scholarProfileUrl} target="_blank" rel="noreferrer">
+          Google Scholar
+        </a>}
+      </div>
       <div className="publications-list">
         {publications.map((paper) => {
           const citationCount = resolveCitationCount(paper.title, citationMap);
@@ -73,7 +88,7 @@ export default function Publications() {
                     onClick={() => setAbstractPaper(paper)}>
                     {paper.title}
                   </button>
-                ) : paper.title}
+                ) : <a href={paper.link} target="_blank" rel="noreferrer">{paper.title}</a>}
               </h3>
               <div className="publication-author-row">
                 <div className="publication-authors">{paper.authors.map((author, index) => author.strong ? <strong key={index}>{author.text}</strong> : <React.Fragment key={index}>{author.text}</React.Fragment>)}</div>

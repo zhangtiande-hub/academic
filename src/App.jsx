@@ -7,7 +7,11 @@ import Footer from './components/Footer';
 import './App.css';
 import "./css/Typography.css";
 import News from "./components/News.jsx";
+import Journal from "./components/Journal.jsx";
 import Projects from "./components/Projects.jsx";
+import { experiences, newsItems, projects, publications, scholarProfileUrl } from "./siteConfig";
+import recommendations from "../config/paper-recommendations.json";
+import { isDailyPapersVisible } from "./utils/sectionVisibility";
 import AcademicBackground from "./components/AcademicBackground.jsx";
 
 function App() {
@@ -18,16 +22,17 @@ function App() {
                 <div className="left-hero">
                     <Hero />
                 </div>
-                <div className="right-content">
+                <main className="right-content">
                     <div className="content-shell">
                         <About />
-                        <News />
-                        <Publications />
-                        <Experience />
+                        {newsItems.length > 0 && <News />}
+                        {(publications.length > 0 || scholarProfileUrl) && <Publications />}
+                        {experiences.length > 0 && <Experience />}
                         <AcademicBackground />
-                        <Projects />
+                        {(projects.length > 0 || isDailyPapersVisible(recommendations)) && <Projects />}
+                        <Journal />
                     </div>
-                </div>
+                </main>
             </div>
             <Footer />
         </div>

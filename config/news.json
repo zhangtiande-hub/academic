@@ -1,31 +1,33 @@
 [
   {
-    "date": "2026.08",
+    "date": "2026.11",
     "segments": [
       {
-        "text": "Joined "
+        "text": "Our paper on estimating lung deformation from inspiratory CT",
+        "href": "https://doi.org/10.1016/j.bspc.2026.111823"
       },
       {
-        "text": "ByteDance",
-        "strong": true
-      },
-      {
-        "text": ", focusing on MLLMs and Agents."
+        "text": " became available online in Biomedical Signal Processing and Control (March 2027 issue)."
       }
     ]
   },
   {
-    "date": "2026.07",
+    "date": "2026.09",
     "segments": [
       {
-        "text": "Our paper "
+        "text": "My thesis received the Liaoning Provincial Outstanding Thesis Award."
+      }
+    ]
+  },
+  {
+    "date": "2026.09",
+    "segments": [
+      {
+        "text": "Our paper on retinal imaging for dementia screening",
+        "href": "https://papers.miccai.org/miccai-2026/0220-Paper0746.html"
       },
       {
-        "text": "DPC-VQA",
-        "href": "https://arxiv.org/pdf/2604.12813"
-      },
-      {
-        "text": " was accepted by ACM MM'26."
+        "text": " appeared at MICCAI 2026."
       }
     ]
   },
@@ -33,29 +35,43 @@
     "date": "2026.01",
     "segments": [
       {
-        "text": "Released the preprint "
+        "text": "Our scoping review of generative models for medical imaging",
+        "href": "https://doi.org/10.3390/s26030862"
       },
       {
-        "text": "LEAF",
-        "href": "https://arxiv.org/pdf/2601.20689"
-      },
-      {
-        "text": ", a label-efficient image quality assessment framework."
+        "text": " was published in Sensors."
       }
     ]
   },
   {
-    "date": "2025.07",
+    "date": "2025.08",
     "segments": [
       {
-        "text": "Our team placed "
+        "text": "InspirationOnly",
+        "href": "https://doi.org/10.1007/s11517-025-03322-0"
       },
       {
-        "text": "Top 2",
-        "strong": true
+        "text": " appeared in the August issue of Medical & Biological Engineering & Computing."
+      }
+    ]
+  },
+  {
+    "date": "2025.06",
+    "segments": [
+      {
+        "text": "I graduated from Northeastern University and was named an Outstanding Graduate of Liaoning Province."
+      }
+    ]
+  },
+  {
+    "date": "2025.02",
+    "segments": [
+      {
+        "text": "BreathVisionNet",
+        "href": "https://doi.org/10.1016/j.cmpb.2024.108516"
       },
       {
-        "text": " in the VQualA 2025 Challenge; the report appeared at the ICCV workshop."
+        "text": " appeared in the February issue of Computer Methods and Programs in Biomedicine."
       }
     ]
   }

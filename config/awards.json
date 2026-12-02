@@ -1,17 +1,4 @@
 {
   "enabled": false,
-  "items": [
-    {
-      "title": "Example Award · Layout Preview",
-      "year": "20XX"
-    },
-    {
-      "title": "Example Research Award · Layout Preview",
-      "year": "20XX"
-    },
-    {
-      "title": "Example Scholarship · Layout Preview",
-      "year": "20XX"
-    }
-  ]
+  "items": []
 }
